@@ -35,5 +35,13 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script type="module" src="js/app.js"></script>
+  <script>
+    // Browsers block ES modules on file://, so the app stays blank: say how to start it instead.
+    if (location.protocol === 'file:') document.getElementById('app').innerHTML =
+      '<section style="max-width:40rem;margin:4rem auto;padding:0 1.5rem;line-height:1.6">' +
+      '<h1>Paperkit needs its server</h1><p>Opening <code>index.html</code> straight from the folder can\'t load the app. From the project folder, run:</p>' +
+      '<pre style="background:#f1f1f6;padding:1rem;border-radius:8px">npm install\nnpm start</pre>' +
+      '<p>Then open <a href="http://localhost:3000">http://localhost:3000</a>.</p></section>';
+  </script>
 </body>
 </html>
