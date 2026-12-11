@@ -1,0 +1,30 @@
+{
+  "name": "paperkit",
+  "version": "1.0.0",
+  "description": "Convert and edit PDF, Office and image files in the browser. Inspired by iLovePDF.",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "test": "node --test tests/"
+  },
+  "keywords": [
+    "pdf",
+    "converter",
+    "libreoffice",
+    "pdf-editor"
+  ],
+  "author": "Muhammad Najam-ul-Hassan",
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "exceljs": "^4.4.0",
+    "express": "^5.3.0",
+    "multer": "^2.5.0",
+    "pdf-lib": "^1.17.1",
+    "pdfjs-dist": "^6.5.438"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

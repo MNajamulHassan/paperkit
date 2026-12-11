@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Paperkit · Convert and edit PDF, Office and image files</title>
+  <meta name="description" content="Free online tools to convert Word, Excel, PowerPoint, JPG and PNG to and from PDF, and to edit, merge, split and rotate PDF files.">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23302cf5'/><path d='M10 7h9l5 5v13H10z' fill='white'/><path d='M19 7v5h5' fill='%23c9c8ff'/></svg>">
+  <script type="importmap">
+    { "imports": { "pdf-lib": "/vendor/pdf-lib/pdf-lib.esm.min.js", "pdfjs": "/vendor/pdfjs/pdf.min.mjs" } }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#app">Skip to content</a>
+  <header class="topbar">
+    <a class="logo" href="#/" aria-label="Paperkit home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M10 7h9l5 5v13H10z" fill="#fff"/><path d="M19 7v5h5" fill="#c9c8ff"/></svg>
+      Paperkit
+    </a>
+    <nav class="topnav" aria-label="Tool categories">
+      <a href="#/?cat=convert">Convert</a>
+      <a href="#/?cat=organize">Organize</a>
+      <a href="#/?cat=edit">Edit</a>
+      <a href="#/tool/edit-pdf" class="topnav-cta">Edit PDF</a>
+    </nav>
+  </header>
+
+  <main id="app" tabindex="-1"></main>
+
+  <footer class="footer">
+    <p><strong>Paperkit</strong> — files you upload for Office conversions are deleted from the server as soon as the result is sent. Image and PDF tools run entirely in your browser.</p>
+    <p class="muted">Web Application Development · Assignment 2 · Muhammad Najam-ul-Hassan</p>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
