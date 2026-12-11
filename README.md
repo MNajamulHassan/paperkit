@@ -1,76 +1,99 @@
-# Paperkit — simple online file converter & PDF editor
+# 📄 Paperkit: free file converter & PDF editor
 
-Paperkit is a free, no-sign-up web app for converting and editing documents, inspired by tools like iLovePDF and TinyWow but built from scratch. Pick a tool, drop a file, download the result.
+**Paperkit converts and edits documents in your browser, with no sign-up, no watermarks and no ads.** It handles Word, Excel and PowerPoint to and from PDF, JPG ⇄ PNG, merging, splitting, compressing and rotating PDFs, and editing a PDF directly. Pick a tool, drop a file, download the result.
 
-> Web Application Development — Assignment 2 · Muhammad Najam-ul-Hassan · BS Software Engineering, Riphah International University
+<p align="center">
+  <img alt="16 tools" src="https://img.shields.io/badge/tools-16-302CF5?style=for-the-badge&labelColor=0F0E2A">
+  &nbsp;
+  <img alt="Node.js 20+" src="https://img.shields.io/badge/node-20%2B-302CF5?style=for-the-badge&logo=nodedotjs&logoColor=white&labelColor=0F0E2A">
+  &nbsp;
+  <img alt="Tests: node:test" src="https://img.shields.io/badge/tests-node%3Atest-302CF5?style=for-the-badge&labelColor=0F0E2A">
+  &nbsp;
+  <img alt="Docker" src="https://img.shields.io/badge/docker-ready-302CF5?style=for-the-badge&logo=docker&logoColor=white&labelColor=0F0E2A">
+  &nbsp;
+  <a href="LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-302CF5?style=for-the-badge&labelColor=0F0E2A"></a>
+</p>
 
-![Home](docs/screenshots/home.png)
+![Paperkit home: a searchable grid of file tools grouped by category](docs/screenshots/home.png)
 
-## Tools (16)
+<table>
+<tr>
+<td><img src="docs/screenshots/editor.png" alt="The PDF editor: a toolbar for text, drawing, highlight, shapes, white-out and images over a rendered PDF page"></td>
+<td><img src="docs/screenshots/tool.png" alt="A tool page with the drag-and-drop upload zone"></td>
+<td width="20%"><img src="docs/screenshots/mobile.png" alt="Mobile layout"></td>
+</tr>
+<tr align="center"><td><b>PDF editor</b></td><td><b>Tool page</b> · drop a file</td><td><b>Mobile</b></td></tr>
+</table>
+
+## Why Paperkit
+
+| | |
+|---|---|
+| ⚡ **Three steps, every time** | Choose a tool, drop a file, download. Each step has one primary button, and the result downloads by itself |
+| 🔒 **Private by design** | Image and most PDF tools run entirely in your browser. Office conversions use a private temp folder that is **deleted as soon as the response is sent** |
+| ✏️ **A real PDF editor** | Text, freehand drawing, highlight, rectangles, white-out, images, move/delete, delete pages, undo. Saved into the actual PDF |
+| 📊 **PDF → Excel that keeps tables** | Rebuilds rows from text baselines and columns from clustered x-positions, and turns numbers back into numbers |
+| 🗜️ **Compression that never backfires** | Three Ghostscript levels; if the result would be bigger, you get your original back |
+| 🔍 **Find tools fast** | Search and category chips; every icon shows its *from → to* formats in colour |
+| 📱 **Works on phones** | Tap to pick files, with a stacked layout and large targets |
+
+## 🧰 Tools
 
 | Category | Tools | Runs on |
 |---|---|---|
-| **Convert to PDF** | Word → PDF, Excel → PDF, PowerPoint → PDF, JPG/PNG → PDF | Server (LibreOffice) / browser |
-| **Convert from PDF** | PDF → Word, PDF → Excel, PDF → PowerPoint, PDF → JPG | Server / browser |
-| **Images** | JPG → PNG, PNG → JPG (quality slider) | Browser |
-| **Organize** | Compress PDF, Merge PDF (re-orderable), Split PDF (page ranges), Rotate PDF | Server (Ghostscript) / browser |
-| **Edit** | **PDF editor**, Add watermark, Add page numbers | Browser |
+| **Convert to PDF** | Word → PDF · Excel → PDF · PowerPoint → PDF · JPG/PNG → PDF | Server (LibreOffice) / browser |
+| **Convert from PDF** | PDF → Word · PDF → Excel · PDF → PowerPoint · PDF → JPG | Server / browser |
+| **Images** | JPG → PNG · PNG → JPG (quality slider) | Browser |
+| **Organize** | Compress · Merge (drag to reorder) · Split (page ranges like `1-3, 5, 8-`) · Rotate | Server (Ghostscript) / browser |
+| **Edit** | PDF editor · Watermark · Page numbers | Browser |
 
-### PDF editor
+## 🚀 Quick start
 
-A full in-browser editor (`#/tool/edit-pdf`):
+**With Docker (recommended: LibreOffice and Ghostscript are included):**
 
-- **Add text** (multi-line, any colour/size), **draw** freehand, **highlight**, **rectangles**, **white-out** to cover existing content, and **insert images**
-- **Select, move and delete** any edit; double-click text to change it
-- **Delete / restore pages**
-- **Undo** (Ctrl+Z) and keyboard shortcuts (Delete, Escape)
-- Edits are written into the real PDF with `pdf-lib`, so the downloaded file opens in any PDF reader
-
-## How it works
-
-```
-Browser (HTML/CSS/vanilla JS modules)
- ├─ pdf.js      → renders PDF pages (editor, PDF→JPG)
- ├─ pdf-lib     → merge, split, rotate, watermark, page numbers, image→PDF, editor save
- └─ <canvas>    → JPG ⇄ PNG re-encoding
-        │  fetch POST /api/convert/:tool  (multipart upload)
-        ▼
-Node.js + Express server
- ├─ LibreOffice (headless) → Word/Excel/PPT → PDF, PDF → Word/PPT
- ├─ pdf.js text layout     → PDF → Excel (rows by baseline, columns by clustered x-positions)
- └─ Ghostscript            → Compress PDF
+```bash
+docker build -t paperkit .
+docker run -p 3000:3000 paperkit     # → http://localhost:3000
 ```
 
-Files are processed in a private temp folder and **deleted immediately** after the response is sent. Image and most PDF tools never leave the browser.
-
-## UI/UX principles applied
-
-- **One clear path**: choose tool → upload → options → download. Every step has one primary button
-- **Familiar patterns**: searchable tool grid with category filters, drag-and-drop upload zone, progress spinner, success screen with auto-download
-- **Recognition over recall**: each tool's icon shows its *from → to* formats in colour (red PDF, blue Word, green Excel, orange PowerPoint)
-- **Error prevention**: wrong file types and files over 50 MB are rejected with a clear message before upload; page ranges are validated
-- **Feedback**: toasts for errors and success, compression savings shown ("62% smaller · 4.1 MB → 1.6 MB")
-- **Responsive**: works from phones (tap to pick files, stacked layout) to wide desktops
-- **Accessible**: keyboard reachable, labelled controls, ARIA live regions, visible focus, reduced-motion support
-
-## Run locally
-
-Requirements: **Node.js 20+**, **LibreOffice** (`soffice` on PATH) and **Ghostscript** (`gs`) for the server-side tools.
+**Without Docker** you need Node.js 20+, LibreOffice (`soffice`) and Ghostscript (`gs`):
 
 ```bash
 npm install
-npm start          # http://localhost:3000
-npm test           # API + conversion tests (node:test)
+npm start      # → http://localhost:3000
+npm test       # API and conversion tests
 ```
 
-Environment variables (optional): `PORT`, `MAX_UPLOAD_MB` (default 50), `SOFFICE_PATH`, `GS_PATH`.
+| Variable | Default | Purpose |
+|---|---|---|
+| `PORT` | `3000` | HTTP port |
+| `MAX_UPLOAD_MB` | `50` | Upload size limit |
+| `SOFFICE_PATH` | `soffice` | LibreOffice binary |
+| `GS_PATH` | `gs` | Ghostscript binary |
 
-## Project structure
+## ⚙️ How it works
+
+```
+Browser (vanilla JS modules, no build step)
+ ├─ pdf.js    → renders pages (editor, PDF → JPG)
+ ├─ pdf-lib   → merge, split, rotate, watermark, page numbers, image → PDF, editor save
+ └─ <canvas>  → JPG ⇄ PNG re-encoding
+        │  POST /api/convert/:tool  (multipart)
+        ▼
+Node.js + Express 5
+ ├─ LibreOffice (headless, per-job profile) → Word/Excel/PPT → PDF, PDF → Word/PPT
+ ├─ pdf.js text layout                      → PDF → Excel
+ └─ Ghostscript                             → Compress PDF
+```
+
+**Safety:** unknown tools return 404 and wrong file types 415. Uploads are capped at 50 MB, file names are sanitised, and temp files are removed in a `finally` block.
+
+<details><summary>Project structure</summary>
 
 ```
 ├── server/
 │   ├── index.js      # Express app: static files, upload validation, /api/convert/:tool
-│   └── convert.js    # LibreOffice, Ghostscript and PDF→Excel conversions
+│   └── convert.js    # LibreOffice, Ghostscript and PDF → Excel
 ├── public/
 │   ├── index.html
 │   ├── css/app.css
@@ -78,17 +101,24 @@ Environment variables (optional): `PORT`, `MAX_UPLOAD_MB` (default 50), `SOFFICE
 │       ├── app.js     # router, home grid, upload → options → result flow
 │       ├── tools.js   # tool registry and in-browser conversions
 │       ├── editor.js  # PDF editor
-│       └── ranges.js  # page-range parser ("1-3, 5, 8-")
+│       └── ranges.js  # page-range parser
 ├── tests/server.test.js
-└── docs/screenshots/
+└── Dockerfile
 ```
+</details>
 
-## Screenshots
+## ❓ FAQ
 
-| Tool page | Mobile |
-|---|---|
-| ![Tool](docs/screenshots/tool.png) | <img src="docs/screenshots/mobile.png" width="260"> |
+**Are my files uploaded?** Only for Office conversions, PDF → Excel and Compress, which need LibreOffice or Ghostscript. Everything else stays in your browser.
 
-## License
+**Why does PDF → Word look different from the original?** PDFs store positioned text, not paragraphs, so LibreOffice rebuilds the layout as closely as it can. Scanned PDFs (images of text) need OCR, which Paperkit doesn't do yet.
 
-MIT © Muhammad Najam-ul-Hassan
+**Can I edit text that is already in the PDF?** Cover it with **white-out**, then add new text on top. That's the same approach most free editors take.
+
+## Credits
+
+[pdf.js](https://mozilla.github.io/pdf.js/) (Apache-2.0) · [pdf-lib](https://pdf-lib.js.org/) (MIT) · [ExcelJS](https://github.com/exceljs/exceljs) (MIT) · [LibreOffice](https://www.libreoffice.org/) (MPL-2.0) · [Ghostscript](https://www.ghostscript.com/) (AGPL) · Express · Multer. UI inspired by TinyWow and iLovePDF; built from scratch.
+
+<sub>Built for Web Application Development, Assignment 2 · BS Software Engineering, Riphah International University</sub>
+
+MIT © Muhammad Najam-ul-Hassan. If Paperkit saved you a trip to a paywalled converter, a ⭐ helps.
