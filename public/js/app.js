@@ -1,5 +1,5 @@
-import { TOOLS, CATEGORIES } from './tools.js';
-import { openEditor } from './editor.js';
+import { TOOLS, CATEGORIES } from 'pk/tools.js';
+import { openEditor } from 'pk/editor.js';
 
 const app = document.getElementById('app');
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);

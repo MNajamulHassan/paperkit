@@ -1,7 +1,7 @@
 // Tool registry. Each tool: id, name, desc, cat, from/to (icon formats), accept, multiple, server?, options?, run(files, opts)
 import { PDFDocument, degrees, rgb, StandardFonts } from 'pdf-lib';
 import * as pdfjs from 'pdfjs';
-import { parseRanges } from './ranges.js';
+import { parseRanges } from 'pk/ranges.js';
 
 pdfjs.GlobalWorkerOptions.workerSrc = '/vendor/pdfjs/pdf.worker.min.mjs';
 export { pdfjs };
@@ -30,6 +30,7 @@ async function reencode(file, type, quality, background) {
 }
 
 async function server(tool, file, opts = {}) {
+  if (location.protocol === 'file:') throw new Error('This tool converts on the Paperkit server (LibreOffice / Ghostscript). Run npm install && npm start in the project folder, then open http://localhost:3000. Every other tool works right here.');
   const fd = new FormData();
   for (const [k, v] of Object.entries(opts)) fd.append(k, v);
   fd.append('file', file);

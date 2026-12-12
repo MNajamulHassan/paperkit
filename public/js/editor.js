@@ -1,7 +1,7 @@
 // PDF editor: pdf.js renders pages, an SVG overlay holds edits (in PDF points), pdf-lib writes them on save.
 import { PDFDocument, rgb, StandardFonts } from 'pdf-lib';
-import { pdfjs } from './tools.js';
-import { toast } from './app.js';
+import { pdfjs } from 'pk/tools.js';
+import { toast } from 'pk/app.js';
 
 const NS = 'http://www.w3.org/2000/svg';
 const TOOLS = [

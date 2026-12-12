@@ -6,7 +6,8 @@
   "scripts": {
     "start": "node server/index.js",
     "dev": "node --watch server/index.js",
-    "test": "node --test tests/"
+    "test": "node --test tests/",
+    "build:offline": "node scripts/build-offline.js"
   },
   "keywords": [
     "pdf",

@@ -49,6 +49,8 @@
 
 ## 🚀 Quick start
 
+**Just looking? Double-click `index.html`.** No install needed: the PDF editor and every image and PDF tool (merge, split, rotate, JPG ↔ PDF, PNG ↔ JPG and more) run right in the browser from the folder. Only the Office conversions and Compress PDF need the server below, because they use LibreOffice and Ghostscript.
+
 **With Docker (recommended: LibreOffice and Ghostscript are included):**
 
 ```bash
@@ -62,6 +64,7 @@ docker run -p 3000:3000 paperkit     # → http://localhost:3000
 npm install
 npm start      # → http://localhost:3000
 npm test       # API and conversion tests
+npm run build:offline   # after editing public/js: refreshes public/js/offline.js for the double-click version
 ```
 
 | Variable | Default | Purpose |
